@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>上岸 · 还债操作系统</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--org:#ff7a1a;--org2:#ff9a3d;--ink:#111827;--mut:#8a8f98;--bg:#f3f3f5;--card:#fff;--line:#ececf0;--grn:#0ea968;--red:#e5484d}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);padding-bottom:110px;font-size:16px}
+.wrap{max-width:560px;margin:0 auto;padding:18px 16px 0}
+.topbar{display:flex;align-items:center;gap:10px;margin:6px 2px 14px}
+.avatar{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--org),var(--org2));display:flex;align-items:center;justify-content:center;font-size:24px}
+.topbar .dt{color:var(--mut);font-size:13px}
+.topbar .tt{font-size:24px;font-weight:800}
+.addBtn{margin-left:auto;width:44px;height:44px;border-radius:50%;background:#fff;border:none;font-size:24px;color:var(--org);box-shadow:0 2px 10px rgba(0,0,0,.06);cursor:pointer}
+.hero{background:linear-gradient(120deg,var(--org),var(--org2));border-radius:26px;padding:22px;color:#14100c;position:relative;overflow:hidden;box-shadow:0 12px 28px rgba(255,122,26,.35)}
+.hero:after{content:'';position:absolute;right:-70px;top:-40px;width:230px;height:230px;border-radius:50%;background:rgba(255,255,255,.14)}
+.hero .lab{font-size:14px;font-weight:600;opacity:.75;display:flex;justify-content:space-between}
+.hero .big{font-size:52px;font-weight:900;letter-spacing:-1px;margin:8px 0 2px}
+.hero .big small{font-size:22px;font-weight:800}
+.hero .sub2{font-size:14px;opacity:.8;font-weight:600}
+.dots{display:flex;gap:3px;margin-top:16px;flex-wrap:nowrap}
+.dots i{flex:1;height:16px;border-radius:5px;background:rgba(0,0,0,.28)}
+.dots i.off{background:rgba(255,255,255,.35)}
+.chip{display:inline-block;background:rgba(0,0,0,.18);color:#fff;padding:3px 10px;border-radius:99px;font-size:12.5px;font-weight:700}
+.card{background:var(--card);border-radius:22px;padding:18px;margin-top:14px;box-shadow:0 2px 12px rgba(16,24,40,.04)}
+.card h3{font-size:17px;font-weight:800;margin-bottom:6px}
+.mut{color:var(--mut);font-size:13.5px;line-height:1.65}
+.rowBtns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.miniBtn{background:#fff;border-radius:18px;padding:14px 16px;display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;box-shadow:0 2px 12px rgba(16,24,40,.04);cursor:pointer;border:none;text-align:left;color:var(--ink)}
+.miniBtn .ic{width:36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:18px}
+.miniBtn .arr{margin-left:auto;color:#c4c7cc}
+.bigAct{margin-top:14px;width:100%;background:linear-gradient(120deg,var(--org),var(--org2));border:none;border-radius:20px;padding:18px;font-size:18px;font-weight:800;color:#231303;cursor:pointer;display:flex;align-items:center;gap:10px;box-shadow:0 10px 22px rgba(255,122,26,.3)}
+.bigAct .arr{margin-left:auto}
+.secT{display:flex;justify-content:space-between;align-items:baseline;margin:22px 2px 4px}
+.secT b{font-size:19px}
+.secT span{color:var(--mut);font-size:13.5px}
+.debtRow{background:#fff;border-radius:20px;padding:15px 16px;margin-top:10px;display:flex;gap:12px;align-items:center;cursor:pointer;box-shadow:0 2px 10px rgba(16,24,40,.03)}
+.debtRow .dic{width:42px;height:42px;border-radius:50%;background:#eef4ff;display:flex;align-items:center;justify-content:center;font-size:19px;flex:none}
+.debtRow .dn{font-weight:700;font-size:16px}
+.debtRow .dd{color:var(--mut);font-size:13px;margin-top:2px}
+.debtRow .amt{margin-left:auto;font-weight:800;font-size:16.5px;text-align:right}
+.debtRow .arr{color:#c4c7cc}
+.bar{height:5px;background:#eeeef2;border-radius:99px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--org);border-radius:99px}
+.tag{display:inline-block;background:#fff4e8;color:#d96c06;font-size:12px;font-weight:700;padding:2.5px 9px;border-radius:99px}
+.tag.grn{background:#e7f8f0;color:var(--grn)}
+.tag.red{background:#fdecec;color:var(--red)}
+.fld{margin-top:10px}
+.fld label{display:block;font-size:13px;color:var(--mut);margin-bottom:5px;font-weight:600}
+.fld input,.fld select{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:13px;font-size:16px;background:#fbfbfc;color:var(--ink)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{border:none;border-radius:13px;padding:11px 14px;font-size:14.5px;font-weight:700;cursor:pointer;background:#f1f1f4;color:var(--ink)}
+.btn.org{background:linear-gradient(120deg,var(--org),var(--org2));color:#231303}
+.btn.grn{background:#e7f8f0;color:var(--grn)}
+.btn.red{background:#fdecec;color:var(--red)}
+.tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;background:#fff;border-radius:99px;box-shadow:0 12px 32px rgba(16,24,40,.16);display:flex;padding:6px;z-index:60;gap:2px}
+.tabbar button{border:none;background:none;padding:9px 20px;border-radius:99px;font-size:13.5px;font-weight:700;color:var(--mut);cursor:pointer;line-height:1.35}
+.tabbar button .ic{display:block;font-size:20px}
+.tabbar button.on{background:#fff1e6;color:var(--org)}
+.view{display:none}.view.on{display:block}
+input[type=range]{width:100%;accent-color:var(--org);height:34px}
+.tl{position:relative;padding-left:22px}
+.tl:before{content:'';position:absolute;left:7px;top:10px;bottom:10px;width:2px;background:var(--line)}
+.tl .it{position:relative;padding:11px 0}
+.tl .it:before{content:'';position:absolute;left:-20px;top:17px;width:10px;height:10px;border-radius:50%;background:#d7d9de;border:2px solid #fff}
+.tl .it.first:before{background:var(--org)}
+.tl .it .r{float:right;font-weight:800}
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.kpi .k{background:#f7f7f9;border-radius:16px;padding:13px}
+.kpi .k .a{color:var(--mut);font-size:13px}
+.kpi .k .b{font-size:17.5px;font-weight:800;margin-top:3px}
+.modal{position:fixed;inset:0;background:rgba(10,10,15,.45);display:none;z-index:80;align-items:flex-end;justify-content:center}
+.modal.on{display:flex}
+.sheet{background:#fff;width:100%;max-width:560px;border-radius:26px 26px 0 0;padding:22px 20px 30px;animation:up .22s ease}
+@keyframes up{from{transform:translateY(30px);opacity:.5}to{transform:none;opacity:1}}
+.bars{display:flex;align-items:flex-end;gap:8px;height:110px;margin-top:12px}
+.bars .b{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px}
+.bars .b i{width:100%;max-width:34px;background:linear-gradient(180deg,var(--org2),var(--org));border-radius:8px 8px 4px 4px;display:block}
+.bars .b span{font-size:11.5px;color:var(--mut)}
+.warnR{background:#fdecec;color:#a12b2f;border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.7;margin-top:10px}
+.warnG{background:#e7f8f0;color:#0b6b43;border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.7;margin-top:10px}
+.seg{display:flex;background:#eeeef2;border-radius:99px;padding:4px;margin-top:12px}
+.seg button{flex:1;border:none;background:none;padding:8px;border-radius:99px;font-weight:700;color:var(--mut);cursor:pointer;font-size:14.5px}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.shareBox{background:linear-gradient(135deg,#0f172a,#14532d);color:#e2e8f0;border-radius:20px;padding:20px;text-align:center;margin-top:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="topbar"><div class="avatar">🦊</div><div><div class="dt" id="todayLine"></div><div class="tt" id="pageTitle">债务</div></div><button class="addBtn" id="topAdd">+</button></div>
+
+<!-- ============ 总览 ============ -->
+<div class="view on" id="view-home">
+ <div class="hero">
+  <div class="lab"><span>距离归零</span><span class="chip" id="heroPct">已结清 0%</span></div>
+  <div class="big"><small>¥</small><span id="heroLeft">0</span></div>
+  <div class="sub2" id="heroSub">本月 ¥0 已还</div>
+  <div class="dots" id="heroDots"></div>
+ </div>
+ <div class="warnR" id="dueAlert" style="display:none"></div>
+ <div class="rowBtns">
+  <button class="miniBtn" data-go="plan"><span class="ic" style="background:#e8f0fe">🗺️</span>计划<span class="arr">›</span></button>
+  <button class="miniBtn" data-go="stats"><span class="ic" style="background:#efe9fe">📊</span>统计<span class="arr">›</span></button>
+ </div>
+ <button class="bigAct" id="btnPaid">🦊 我还了<span class="arr">›</span></button>
+ <div class="secT"><b>你的债务</b><span id="homeCount"></span></div>
+ <div id="homeDebts"></div>
+ <div class="card"><h3>怎么用（3 步）</h3><div class="mut" style="line-height:1.9">1️⃣ 去「债务」页，先填每月收入和固定支出<br>2️⃣ 把你的债一笔笔加上：信用卡/网贷、先息后本、亲友借款、房贷，分开选类型<br>3️⃣ 去「计划」页拖一下滑杆，你的上岸日就出来了；每月照着还，还完点「我还了」记一笔</div>
+<div class="mut" style="margin-top:10px">🔒 所有数据只存在这台手机本地，不上传、不注册、不联网。换手机或清浏览器数据会丢失，请自己留意。</div>
+<div class="mut" style="margin-top:8px">⚠️ 本工具只做还款规划和记录，数字是按你填的利率估算的，不构成任何理财或债务处理建议；实际还款以各债权方账单为准。</div></div>
+</div>
+
+<!-- ============ 债务 ============ -->
+<div class="view" id="view-debts">
+ <div class="card" style="margin-top:0">
+  <h3>第 0 步 · 每月能拿出多少</h3>
+  <div class="grid2">
+   <div class="fld"><label>每月到手收入</label><input type="number" id="incomeInput"></div>
+   <div class="fld"><label>每月固定支出</label><input type="number" id="expenseInput"></div>
+  </div>
+  <div id="budgetLine"></div>
+ </div>
+ <div class="secT"><b>全部债务</b><span>点任意一笔看详情</span></div>
+ <div id="debtCards"></div>
+ <div class="card">
+  <h3>再记一笔债</h3>
+  <div class="grid2" style="margin-top:8px">
+   <button class="btn" data-add="cycle">+ 信用卡 / 网贷</button>
+   <button class="btn" data-add="bullet">+ 先息后本贷款</button>
+   <button class="btn" data-add="friend">+ 亲友借款</button>
+   <button class="btn" data-add="mortgage">+ 房贷 / 车贷</button>
+  </div>
+  <div class="mut" style="margin-top:10px">四种债分开算：房贷只按月供走、不进加速池；先息后本盯到期还本；亲友债可以手动置顶先还。</div>
+ </div>
+ <div class="card">
+  <h3>数据</h3>
+  <div class="grid2" style="margin-top:8px">
+   <button class="btn" id="btnDemo">载入示例先体验</button>
+   <button class="btn red" id="btnWipe">清空全部数据</button>
+  </div>
+  <div class="mut" style="margin-top:8px">第一次用可以先载入示例点一圈，熟悉了再清空，填你自己的。</div>
+ </div>
+</div>
+
+<!-- ============ 计划 ============ -->
+<div class="view" id="view-plan">
+ <div class="hero">
+  <div class="lab"><span>按此速度</span><span class="chip" id="planEdit">每月还款额</span></div>
+  <div class="big"><small>¥</small><span id="planMonthly">0</span><span style="font-size:19px;font-weight:800"> 每月</span></div>
+  <div class="sub2" id="planDate">—</div>
+  <div class="dots" id="planDots"></div>
+ </div>
+ <div class="card">
+  <h3>每月多还多少</h3>
+  <div style="display:flex;justify-content:space-between;align-items:baseline"><span class="mut">拖动滑杆，上岸日实时变</span><b id="extraVal" style="font-size:19px"></b></div>
+  <input type="range" id="extra" min="0" max="50000" step="100">
+  <div id="budgetHint"></div>
+  <div id="deficitLine"></div>
+ </div>
+ <div class="card">
+  <h3>还法对比</h3>
+  <div class="mut">两种还法同时算好，点一张就按那张执行。</div>
+  <div class="grid2" style="margin-top:10px">
+   <button class="btn" id="cmpSnow" style="text-align:left;line-height:1.75"></button>
+   <button class="btn" id="cmpAval" style="text-align:left;line-height:1.75"></button>
+  </div>
+  <div class="mut" id="methodDiff" style="margin-top:10px"></div>
+ </div>
+ <div class="card">
+  <h3>还清顺序</h3>
+  <div class="mut" id="orderNote"></div>
+  <div class="tl" id="orderList" style="margin-top:6px"></div>
+ </div>
+ <div class="card">
+  <h3>利息</h3>
+  <div class="mut">按这个计划，你一共要付给债权人</div>
+  <div style="font-size:32px;font-weight:900;margin:4px 0" id="planInterest">¥0</div>
+  <div class="mut" id="planInterestNote"></div>
+  <div id="cliffWarn"></div>
+ </div>
+ <div class="card">
+  <h3>本月照着还</h3>
+  <div id="monthPlan"></div>
+  <details style="margin-top:10px"><summary class="mut" style="cursor:pointer">看逐月计划表（全部月份）</summary><div id="schedWrap" style="overflow-x:auto;margin-top:8px"></div></details>
+ </div>
+</div>
+
+<!-- ============ 统计 ============ -->
+<div class="view" id="view-stats">
+ <div class="hero">
+  <div class="lab"><span>至今已还</span><span class="chip" id="statPct">0%</span></div>
+  <div class="big"><small>¥</small><span id="statPaid">0</span></div>
+  <div class="sub2" id="statSub">—</div>
+  <div class="dots" id="statDots"></div>
+ </div>
+ <div class="card"><h3>最接近还清</h3><div id="statClosest"></div></div>
+ <div class="card"><h3>已结清的债务</h3><div id="statCleared"></div></div>
+ <div class="card"><h3>你的节奏</h3><div id="statRhythm" style="font-size:17px;font-weight:700;line-height:1.7"></div></div>
+ <div class="card"><h3>按月已付</h3><div class="bars" id="statBars"></div><div class="mut" id="statBarsNote"></div></div>
+ <div class="card">
+  <h3>晒一张（金额自动脱敏）</h3>
+  <div class="shareBox">
+   <div style="font-size:14px;opacity:.85">距离无债一身轻</div>
+   <div style="font-size:30px;font-weight:900;margin:6px 0" id="shareDays">—</div>
+   <div id="shareProg" style="font-weight:700">上岸进度 0%</div>
+   <div style="font-size:13px;opacity:.8;margin-top:4px" id="shareMethod"></div>
+   <div style="font-size:12px;opacity:.6;margin-top:10px">上岸操作系统 · 总负债已隐藏</div>
+  </div>
+  <div class="mut" style="margin-top:8px">截图这张卡就能发。只露进度和倒计时，不露金额。</div>
+ </div>
+</div>
+
+<!-- ============ 详情 ============ -->
+<div class="view" id="view-detail">
+ <button class="btn" id="btnBack">‹ 返回</button>
+ <div class="hero" style="margin-top:12px">
+  <div class="lab"><span id="dType">债务</span><span class="chip" id="dPct">已结清 0%</span></div>
+  <div class="big"><small>¥</small><span id="dLeft">0</span></div>
+  <div class="sub2" id="dSub">—</div>
+  <div class="dots" id="dDots"></div>
+ </div>
+ <div id="dFlag" style="margin-top:12px"></div>
+ <div style="display:flex;gap:10px;margin-top:12px">
+  <button class="bigAct" id="dPaid" style="margin-top:0;flex:1;justify-content:center">我还了</button>
+  <button class="btn" id="dTarget" style="border-radius:20px;padding:0 18px"></button>
+ </div>
+ <div class="kpi" id="dKpi"></div>
+ <div class="card"><h3>改这笔债</h3><div id="dEdit"></div>
+ <button class="btn red" id="dDel" style="margin-top:14px">删除这笔债</button></div>
+ <div class="card"><h3>还款历史</h3><div id="dHistory"></div></div>
+</div>
+</div>
+
+<div class="tabbar" id="tabbar">
+ <button data-view="home" class="on"><span class="ic">🦊</span>总览</button>
+ <button data-view="debts"><span class="ic">💳</span>债务</button>
+ <button data-view="plan"><span class="ic">🗺️</span>计划</button>
+ <button data-view="stats"><span class="ic">📊</span>统计</button>
+</div>
+
+<div class="modal" id="payModal">
+ <div class="sheet">
+  <h3 style="font-size:19px;font-weight:800">记一笔还款</h3>
+  <div class="fld"><label>还哪笔</label><select id="payDebt"></select></div>
+  <div class="mut" id="payEmpty" style="display:none;margin-top:8px">没有未结清的债了 🎉 这一页不用记了。</div>
+  <div class="fld"><label>还了多少</label><input type="number" id="payAmt"></div>
+  <div class="fld"><label>日期</label><input type="date" id="payDate"></div>
+  <div style="display:flex;gap:10px;margin-top:16px">
+   <button class="btn" id="payCancel" style="flex:1">取消</button>
+   <button class="btn org" id="payOk" style="flex:2">记上了</button>
+  </div>
+ </div>
+</div>
+
+<script>
+var TYPES={cycle:{label:'信用卡 / 网贷',icon:'💳'},bullet:{label:'先息后本',icon:'🏦'},friend:{label:'亲友借款',icon:'🤝'},mortgage:{label:'房贷 / 车贷',icon:'🏠'}};
+var SKEY='shangan-release-v1';
+var state=null;
+function emptyState(){return {income:0,expense:0,extra:0,method:'avalanche',manualUid:null,debts:[],payments:[]};}
+function sampleState(){return {income:26000,expense:6000,extra:2000,method:'avalanche',manualUid:null,
+ debts:[
+  {uid:'u1',type:'cycle',name:'信用卡',bal:28000,orig:40000,rate:18,min:1000,dueDay:5},
+  {uid:'u2',type:'cycle',name:'网贷',bal:52000,orig:60000,rate:12,min:2000,dueDay:12},
+  {uid:'u3',type:'bullet',name:'银行个人贷',bal:150000,orig:150000,rate:3.8,due:18,reserve:8334},
+  {uid:'u4',type:'friend',name:'亲友借款',bal:200000,orig:260000,rate:0,min:3000,pin:false},
+  {uid:'u5',type:'mortgage',name:'房贷',bal:600000,orig:800000,rate:3.2,min:2700,dueDay:1}
+ ],payments:[]};}
+function load(){try{var s=localStorage.getItem(SKEY);state=s?JSON.parse(s):emptyState();}catch(e){state=emptyState();}
+ if(!state||!Array.isArray(state.debts))state=emptyState();
+ if(!Array.isArray(state.payments))state.payments=[];
+ if(state.income===undefined)state.income=0; if(state.expense===undefined)state.expense=0;
+ if(state.extra===undefined)state.extra=0; if(!state.method)state.method='avalanche';
+ state.debts.forEach(function(d,i){if(!d.uid)d.uid='u'+(5000+i); d.bal=Math.max(0,+d.bal||0); if(d.orig===undefined||!(+d.orig>=0))d.orig=d.bal; else d.orig=+d.orig; d.rate=Math.max(0,Math.min(100,+d.rate||0)); d.min=Math.max(0,+d.min||0); if(d.reserve!==undefined)d.reserve=Math.max(0,+d.reserve||0); if(d.due!==undefined)d.due=Math.max(1,Math.round(+d.due||1)); if(d.dueDay!==undefined)d.dueDay=Math.max(1,Math.min(28,Math.round(+d.dueDay||1)));});
+ state.income=+state.income||0; state.expense=+state.expense||0; state.extra=+state.extra||0;
+ state.payments=state.payments.filter(function(x){return x&&x.uid&&(+x.amt>0);}).map(function(x){return {uid:x.uid,amt:+x.amt,date:String(x.date||''),mk:String(x.mk||'')};});}
+function save(){try{localStorage.setItem(SKEY,JSON.stringify(state));}catch(e){}}
+var uidSeq=1000; function newUid(){return 'u'+(++uidSeq)+Date.now().toString(36);}
+function $(id){return document.getElementById(id);}
+function fmt(n){return '¥'+Math.round(+n||0).toLocaleString('zh-CN');}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function poolDebts(){return state.debts.filter(function(d){return d.type!=='mortgage';});}
+function mandatory(){var m={mins:0,interest:0,reserve:0,friend:0,mort:0};state.debts.forEach(function(d){if(d.type==='cycle')m.mins+=+d.min||0;if(d.type==='friend')m.friend+=+d.min||0;if(d.type==='bullet'){m.interest+=Math.round(d.bal*d.rate/100/12);m.reserve+=+d.reserve||0;}if(d.type==='mortgage')m.mort+=+d.min||0;});m.pool=m.mins+m.friend+m.interest+m.reserve;m.all=m.pool+m.mort;return m;}
+function priority(list){var manual=list.filter(function(d){return d.uid===state.manualUid;});var pinned=list.filter(function(d){return d.type==='friend'&&d.pin&&d.uid!==state.manualUid;});var rest=list.filter(function(d){return !(d.type==='friend'&&d.pin)&&d.uid!==state.manualUid;});rest.sort(function(a,b){return state.method==='snow'?(a.bal-b.bal):(b.rate-a.rate);});return manual.concat(pinned).concat(rest);}
+function simulate(extra){
+ var ds=poolDebts().map(function(d,idx){var c={};for(var k in d)c[k]=d[k];c.id=idx;c.pot=0;c.intPaid=0;return c;});
+ var mort=state.debts.filter(function(d){return d.type==='mortgage';}).map(function(d){var c={};for(var k in d)c[k]=d[k];return c;});
+ var month=0,totalInt=0,first=null,cleared={},schedule=[],firstPlan=null,mortCleared=null;
+ var initInt={}; ds.forEach(function(d){initInt[d.id]=Math.round(d.bal*d.rate/100/12);});
+ function mark(d){if(d.bal<=0.01&&cleared[d.id]===undefined){cleared[d.id]=month;if(!first)first={name:d.name,month:month};}}
+ while(ds.some(function(d){return d.bal>0.01;})&&month<600){
+  month++; var ex=extra; var rows=[];
+  mort.forEach(function(d){if(d.bal>0.01){d.bal+=d.bal*d.rate/100/12;var p=Math.min(d.min,d.bal);d.bal-=p;if(d.bal<=0.01&&mortCleared===null)mortCleared=month;}});
+  ds.forEach(function(d){if(d.type==='bullet'&&d.bal>0.01){var it=d.bal*d.rate/100/12;totalInt+=it;d.intPaid+=it;d.pot+=(+d.reserve||0);rows.push({m:month,uid:d.uid,name:d.name,pay:(+d.reserve||0)+it,left:d.bal,note:'利息+预存'});if(month>=d.due){var pay=Math.min(d.pot,d.bal);d.bal-=pay;d.pot-=pay;mark(d);if(d.bal>0.01)d.due+=12;}}});
+  ds.forEach(function(d){if((d.type==='cycle'||d.type==='friend')&&d.bal>0.01){var it=d.bal*d.rate/100/12;d.bal+=it;totalInt+=it;d.intPaid+=it;}});
+  var order=priority(ds.filter(function(d){return (d.type==='cycle'||d.type==='friend')&&d.bal>0.01;}));
+  order.forEach(function(d){var p=Math.min(+d.min||0,d.bal);d.bal-=p;rows.push({m:month,uid:d.uid,name:d.name,pay:p,left:d.bal,extra:0});mark(d);});
+  order.forEach(function(d){if(ex>0&&d.bal>0.01){var p=Math.min(ex,d.bal);d.bal-=p;ex-=p;for(var j=0;j<rows.length;j++){if(rows[j].uid===d.uid&&rows[j].note===undefined){rows[j].pay+=p;rows[j].left=d.bal;rows[j].extra=(rows[j].extra||0)+p;}}mark(d);}});
+  if(month===1)firstPlan=rows;
+  rows.forEach(function(r){schedule.push(r);});
+ }
+ var unfinished=ds.some(function(d){return d.bal>0.01;});
+ var reason='';
+ if(unfinished){var worst=ds.filter(function(d){return d.bal>0.01;}).sort(function(a,b){return b.bal-a.bal;})[0];
+  if(worst.type==='bullet')reason='卡在「'+worst.name+'」：到期预存攒不够。把每月预存调高，或把到期月份往后改。';
+  else reason='卡在「'+worst.name+'」：每月利息约 '+fmt(initInt[worst.id])+'，还进去的钱盖不住利息，余额只涨不降。把多还滑杆拉高，先盖住利息。';}
+ var date=new Date(); date.setMonth(date.getMonth()+month);
+ return {ok:!unfinished,reason:reason,months:month,totalInt:totalInt,first:first,date:date,cleared:cleared,schedule:schedule,firstPlan:firstPlan,ds:ds,mortCleared:mortCleared,target:priority(ds.filter(function(d){return d.type==='cycle'||d.type==='friend';}))[0]};
+}
+function clampPct(x){return Math.max(0,Math.min(100,Math.round(x||0)));}
+function dots(el,pct){pct=clampPct(pct);if(!el)return;var n=28,f=Math.round(pct/100*n),s='';for(var i=0;i<n;i++)s+='<i class="'+(i<f?'':'off')+'"></i>';el.innerHTML=s;}
+function daysToDue(d){if(!d.dueDay)return null;var now=new Date();var t=new Date(now.getFullYear(),now.getMonth(),Math.min(d.dueDay,28));if(t<new Date(now.getFullYear(),now.getMonth(),now.getDate()))t=new Date(now.getFullYear(),now.getMonth()+1,Math.min(d.dueDay,28));return Math.round((t-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/86400000);}
+function monthKey(dt){return dt.getFullYear()+'-'+(dt.getMonth()+1);}
+var curView='home', lastTab='home', detailUid=null, lastSim=null;
+function go(v){curView=v;if(v!=='detail')lastTab=v;['home','debts','plan','stats','detail'].forEach(function(k){$('view-'+k).classList.toggle('on',k===v);});[].forEach.call(document.querySelectorAll('#tabbar button'),function(b){b.classList.toggle('on',b.dataset.view===v);});$('pageTitle').textContent={home:'债务',debts:'全部债务',plan:'计划',stats:'统计',detail:'债务详情'}[v];window.scrollTo(0,0);}
+function planFor(uid,sim){if(!sim||!sim.firstPlan)return 0;var s=0;sim.firstPlan.forEach(function(r){if(r.uid===uid)s+=r.pay;});return s;}
+function renderAll(){
+ // budget cap first
+ var m=mandatory(), avail=state.income-state.expense, surplus=avail-m.all, extra=+state.extra||0;
+ var exE=$('extra'); if(state.income>0&&surplus>=0){var cap=Math.max(1000,Math.floor(surplus/100)*100);exE.max=cap;if(extra>cap){extra=cap;state.extra=cap;exE.value=cap;}} else {exE.max=50000;}
+ var selM=state.method; state.method='snow'; var simSnow=simulate(extra), baseSnow=simulate(0); state.method='avalanche'; var simAval=simulate(extra), baseAval=simulate(0); state.method=selM; var baseSim=selM==='snow'?baseSnow:baseAval;
+ var sim=selM==='snow'?simSnow:simAval; lastSim=sim;
+ var pool=poolDebts();
+ var totOrig=0,totLeft=0; pool.forEach(function(d){totOrig+=+d.orig||+d.bal;totLeft+=+d.bal;});
+ var pct=totOrig>0?clampPct((totOrig-totLeft)/totOrig*100):0;
+ var now=new Date(), mk=monthKey(now), paidThisMonth=0;
+ state.payments.forEach(function(p){if(p.mk===mk)paidThisMonth+=+p.amt;});
+ // HOME
+ $('heroLeft').textContent=Math.round(totLeft).toLocaleString('zh-CN');
+ $('heroPct').textContent='已结清 '+pct+'%';
+ $('heroSub').textContent=sim.ok?('本月 '+fmt(paidThisMonth)+' 已还 · 预计 '+sim.date.getFullYear()+'年'+(sim.date.getMonth()+1)+'月归零'):(sim.reason||'先把计划排出来');
+ dots($('heroDots'),pct);
+ var dueHtml='';
+ pool.forEach(function(d){var dd=daysToDue(d);if(dd!==null&&dd<=3&&d.bal>0.01){dueHtml+='<div style="margin-bottom:4px">⏰ '+(dd===0?'<b>今天到期</b>':('还有 '+dd+' 天到期'))+'：'+esc(d.name)+' — '+fmt(planFor(d.uid,sim)||(+d.min||0))+'。付完点下面「我还了」记一下。</div>';}});
+ $('dueAlert').style.display=dueHtml?'':'none'; $('dueAlert').innerHTML=dueHtml;
+ $('homeCount').textContent='全部 '+pool.length+' 笔 ›';
+ $('homeDebts').innerHTML=pool.map(function(d){return debtRow(d,sim);}).join('')+(state.debts.filter(function(d){return d.type==='mortgage';}).map(function(d){return debtRow(d,sim);}).join(''));
+ // DEBTS
+ if(document.activeElement!==$('incomeInput'))$('incomeInput').value=state.income; if(document.activeElement!==$('expenseInput'))$('expenseInput').value=state.expense;
+ $('budgetLine').innerHTML=state.income<=0?'<div class="warnG">填一下收入和固定支出，我帮你判断计划排得现不现实。</div>':(surplus<0?'<div class="warnR">🔴 光每月必还（'+fmt(m.all)+'，含房贷）就超过你能拿出的 '+fmt(avail)+'，还差 '+fmt(-surplus)+'。这种情况要先谈延期/协商或增收，下面的上岸日先别当真。</div>':'<div class="warnG">🟢 每月能拿出 '+fmt(avail)+'，必还 '+fmt(m.all)+'，还剩 <b>'+fmt(surplus)+'</b> 可以加速。计划页的滑杆已按这个数封顶。</div>');
+ $('debtCards').innerHTML=state.debts.map(function(d){return debtRow(d,sim,true);}).join('');
+ // PLAN
+ $('planMonthly').textContent=Math.round(m.pool+extra).toLocaleString('zh-CN');
+ $('planDate').textContent=sim.ok?(sim.date.getFullYear()+'年'+(sim.date.getMonth()+1)+'月 前还清（不含房贷） · '+sim.months+' 个月'):(sim.reason||'还算不出上岸日');
+ dots($('planDots'),pct);
+ $('extraVal').textContent=fmt(extra);
+ $('budgetHint').innerHTML=surplus>=0?'<div class="mut">你的上限：必还之外最多还能多还 '+fmt(surplus)+'</div>':'';
+ var deficit=0,defNames=[]; pool.forEach(function(d){if(d.type==='cycle'){var df=Math.round(d.bal*d.rate/100/12)-(+d.min||0);if(df>0&&d.bal>0.01){deficit+=df;defNames.push(esc(d.name)+'（月息 '+fmt(Math.round(d.bal*d.rate/100/12))+'，最低只还 '+fmt(+d.min||0)+'）');}}});
+ $('deficitLine').innerHTML=deficit>0?'<div class="warnR">🔴 有债在倒涨：'+defNames.join('；')+'。每月多还至少 <b>'+fmt(deficit)+'</b> 才能盖住利息，你现在多还 '+fmt(extra)+(extra>=deficit?'，已盖住。':'，还差 '+fmt(deficit-extra)+'。')+'</div>':'<div class="warnG">🟢 每笔债的最低还款都盖得住自己的利息，不会倒涨。</div>';
+ function cmpHtml(title,sub,r,sel){return '<div style="font-size:16px;font-weight:800">'+title+'</div><div style="font-weight:400;font-size:13px;opacity:.75">'+sub+'</div><div style="margin-top:6px;font-weight:600">'+(r.ok?('还清：'+r.months+' 个月<br>总利息：'+fmt(r.totalInt)+'<br>首笔清零：'+(r.first?esc(r.first.name)+' · 第'+r.first.month+'月':'—')):'算不出上岸日')+'</div><div style="margin-top:6px;font-weight:800">'+(sel?'✅ 按这张执行':'点我切换')+'</div>';}
+ $('cmpSnow').innerHTML=cmpHtml('❄️ 雪球法','先清欠得最少的一笔',simSnow,selM==='snow');
+ $('cmpAval').innerHTML=cmpHtml('🔥 雪崩法','先清利率最高的一笔',simAval,selM==='avalanche');
+ $('cmpSnow').style.outline=selM==='snow'?'2.5px solid var(--org)':'none';
+ $('cmpAval').style.outline=selM==='avalanche'?'2.5px solid var(--org)':'none';
+ function orderNames(mm){var sv=state.method;state.method=mm;var o=priority(poolDebts().filter(function(d){return d.type==='cycle'||d.type==='friend';})).map(function(d){return d.name;}).join(' > ');state.method=sv;return o;}
+ if(simSnow.ok&&simAval.ok){
+  if(orderNames('snow')===orderNames('avalanche')){$('methodDiff').innerHTML='ℹ️ 你这组债两种还法的攻击顺序一样（'+esc(orderNames('snow'))+'），所以结果相同，不是按钮坏了。';}
+  else{var dM=simSnow.months-simAval.months,dI=simSnow.totalInt-simAval.totalInt;$('methodDiff').innerHTML='结论：雪崩法比雪球法 '+(dM>0?('快 '+dM+' 个月'):(dM<0?('慢 '+(-dM)+' 个月'):'一样快'))+'、利息 '+(dI>0?('省 '+fmt(dI)):(dI<0?('多 '+fmt(-dI)):'相同'))+'。雪球法的好处是首笔清零来得'+((simSnow.first&&simAval.first)?(simSnow.first.month<simAval.first.month?'更早，先赢一把':(simSnow.first.month>simAval.first.month?'更晚':'一样早')):'')+'。';}
+ } else $('methodDiff').textContent='至少一种还法算不出上岸日，先看上面的卡点提示。';
+ var clearedArr=[]; sim.ds.forEach(function(d){if(sim.cleared[d.id]!==undefined)clearedArr.push({name:d.name,month:sim.cleared[d.id],bal:d.orig});});
+ clearedArr.sort(function(a,b){return a.month-b.month;});
+ $('orderNote').textContent=sim.ok?('当前主攻：'+(sim.target?sim.target.name:'—')+(state.manualUid&&sim.target&&sim.target.uid===state.manualUid?'（你手动选的）':'')):'';
+ $('orderList').innerHTML=clearedArr.map(function(c,i){var dt=new Date();dt.setMonth(dt.getMonth()+c.month);return '<div class="it'+(i===0?' first':'')+'"><span class="r">'+dt.getFullYear()+'年'+(dt.getMonth()+1)+'月</span><b>'+esc(c.name)+'</b><div class="mut">'+fmt(c.bal)+'</div></div>';}).join('')||'<div class="mut">还没有能排出的顺序。</div>';
+ $('planInterest').textContent=fmt(sim.totalInt);
+ $('planInterestNote').textContent=sim.ok?('只还最低不加速的话，利息是 '+fmt(baseSim.totalInt)+' — 现在这个计划帮你省下 '+fmt(baseSim.totalInt-sim.totalInt)+'。'):'';
+ var bw=''; state.debts.forEach(function(d){if(d.type==='bullet'&&d.bal>0.01){var need=Math.ceil(d.bal/Math.max(1,d.due));if((+d.reserve||0)<need)bw+='<div class="warnR">⚠️ 「'+esc(d.name)+'」到期要还 '+fmt(d.bal)+'，按现在的预存到期还差 '+fmt(d.bal-(+d.reserve||0)*d.due)+'，建议每月预存至少 '+fmt(need)+'。</div>';}});
+ $('cliffWarn').innerHTML=bw;
+ $('monthPlan').innerHTML=(sim.firstPlan&&sim.firstPlan.length)?sim.firstPlan.map(function(r){return '<div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)"><span><b>'+esc(r.name)+'</b>'+(r.note?' <span class="tag">'+r.note+'</span>':'')+(r.extra?' <span class="tag grn">含加速 '+fmt(r.extra)+'</span>':'')+'<div class="mut">还完剩 '+fmt(r.left)+'</div></span><b>'+fmt(r.pay)+'</b></div>';}).join(''):'<div class="mut">先把上面的数字排出来。</div>';
+ if(sim.schedule&&sim.schedule.length){var byM={};sim.schedule.forEach(function(r){(byM[r.m]=byM[r.m]||[]).push(r);});var sh='<table style="width:100%;border-collapse:collapse;font-size:13.5px"><tr><th style="text-align:left;padding:6px;border-bottom:1px solid var(--line)">月</th><th style="text-align:left;padding:6px;border-bottom:1px solid var(--line)">债务</th><th style="text-align:right;padding:6px;border-bottom:1px solid var(--line)">还</th><th style="text-align:right;padding:6px;border-bottom:1px solid var(--line)">剩余</th></tr>';Object.keys(byM).forEach(function(mm){byM[mm].forEach(function(r){sh+='<tr><td style="padding:6px;border-bottom:1px solid var(--line)">'+mm+'</td><td style="padding:6px;border-bottom:1px solid var(--line)">'+esc(r.name)+'</td><td style="padding:6px;border-bottom:1px solid var(--line);text-align:right">'+fmt(r.pay)+'</td><td style="padding:6px;border-bottom:1px solid var(--line);text-align:right">'+fmt(r.left)+'</td></tr>';});});$('schedWrap').innerHTML=sh+'</table>';}
+ // STATS
+ var totPaid=totOrig-totLeft;
+ $('statPaid').textContent=Math.round(totPaid).toLocaleString('zh-CN');
+ $('statPct').textContent='占全部债务的 '+pct+'%';
+ $('statSub').textContent='借款 '+fmt(totOrig)+' 中 · '+fmt(totLeft)+' 剩余（不含房贷）';
+ dots($('statDots'),pct);
+ $('shareDays').textContent=sim.ok?('还有约 '+sim.months+' 个月'):'上岸日计算中';
+ $('shareProg').textContent='上岸进度 '+pct+'%';
+ $('shareMethod').textContent='打法：'+(selM==='snow'?'雪球法':'雪崩法')+(state.manualUid?' · 主攻自己选':'');
+ var alive=pool.filter(function(d){return d.bal>0.01;});
+ if(alive.length){var closest=alive.slice().sort(function(a,b){return (1-b.bal/b.orig)-(1-a.bal/a.orig);})[0];var cp=clampPct((1-closest.bal/closest.orig)*100);
+  $('statClosest').innerHTML='<div style="display:flex;justify-content:space-between"><b>'+esc(closest.name)+'</b><span class="mut">已结清 '+cp+'%</span></div><div class="mut">还差 '+fmt(closest.bal)+' 还清</div><div class="bar"><i style="width:'+cp+'%"></i></div>';}
+ else $('statClosest').innerHTML='<div class="mut">没有未结清的债了 🎉</div>';
+ var clearedCount=pool.filter(function(d){return d.bal<=0.01;}).length;
+ $('statCleared').innerHTML='<div style="font-size:30px;font-weight:900">'+clearedCount+' <span style="font-size:16px;color:var(--mut)">/ '+pool.length+' 笔已还清</span></div><div style="display:flex;gap:6px;margin:10px 0">'+pool.map(function(d){return '<i style="flex:1;height:8px;border-radius:99px;background:'+(d.bal<=0.01?'var(--org)':'#eeeef2')+'"></i>';}).join('')+'</div><div class="mut">还有 '+alive.length+' 笔未结清。</div>';
+ var months6={}; for(var i=5;i>=0;i--){var dt=new Date();dt.setMonth(dt.getMonth()-i);months6[monthKey(dt)]=0;}
+ state.payments.forEach(function(p){if(months6[p.mk]!==undefined)months6[p.mk]+=+p.amt;});
+ var paidMonths=Object.keys(months6).filter(function(k){return months6[k]>0;}).length;
+ $('statRhythm').textContent='过去 6 个月中你有 '+paidMonths+' 个月付了款'+(paidMonths>=4?'，节奏很稳，保持住。':(paidMonths>0?'，把还款变成每月固定动作会更稳。':'，从这个月开始记第一笔吧。'));
+ var maxB=Math.max.apply(null,Object.values(months6).concat([1]));
+ $('statBars').innerHTML=Object.keys(months6).map(function(k){var v=months6[k];var mm=k.split('-')[1]+'月';return '<div class="b"><span style="font-size:11px;font-weight:700;color:var(--ink)">'+(v?Math.round(v/100)/10+'k':'')+'</span><i style="height:'+Math.max(4,Math.round(v/maxB*70))+'px"></i><span>'+mm+'</span></div>';}).join('');
+ $('statBarsNote').textContent='点总览页的「我还了」记一笔，这里就会长起来。';
+ if(state.debts.length===0){
+   $('heroSub').textContent='点右上角 + 或去「债务」页，记下你的第一笔债';
+   $('homeDebts').innerHTML='<div class="card" style="text-align:center;padding:28px 18px"><div style="font-size:34px">🦊</div><div style="font-weight:800;font-size:17px;margin-top:8px">还没有记债</div><div class="mut" style="margin-top:6px">把债一笔笔记进来，上岸日、每月还多少、先还哪笔，这里都会告诉你。</div></div>';
+   $('homeCount').textContent='';
+   $('planDate').textContent='先去记一笔债，这里就会出现你的上岸日';
+ }
+ if(detailUid)refreshDetail(sim);
+}
+function debtRow(d,sim,full){
+ var pctD=d.orig>0?clampPct((1-d.bal/d.orig)*100):0;
+ var dd=daysToDue(d); var dueTxt=d.type==='bullet'?('第 '+d.due+' 个月到期还本'):(dd===null?'':(dd===0?'今天到期':('还有 '+dd+' 天到期')));
+ var isT=sim&&sim.target&&d.uid===sim.target.uid&&(d.type==='cycle'||d.type==='friend');
+ return '<div class="debtRow" data-open="'+d.uid+'"><div class="dic">'+TYPES[d.type].icon+'</div><div style="flex:1;min-width:0"><div class="dn">'+esc(d.name)+(isT?' <span class="tag">🎯 当前主攻</span>':'')+(d.bal<=0.01?' <span class="tag grn">已结清</span>':'')+'</div><div class="dd">'+dueTxt+'</div><div class="bar"><i style="width:'+pctD+'%"></i></div></div><div class="amt">'+fmt(d.bal)+'<div class="arr" style="font-size:15px">›</div></div></div>';
+}
+function fld(i,f,label,val,step){return '<div class="fld"><label>'+label+'</label><input type="number" '+(step?'step="'+step+'"':'')+' data-i="'+i+'" data-f="'+f+'" value="'+val+'"></div>';}
+function openDetail(uid){detailUid=uid;go('detail');buildDetail();}
+function buildDetail(){
+ var i=state.debts.findIndex(function(d){return d.uid===detailUid;}); if(i<0){go('debts');return;}
+ var d=state.debts[i];
+ var fields='';
+ fields+='<div class="fld"><label>名字</label><input type="text" data-i="'+i+'" data-f="name" value="'+esc(d.name)+'"></div>';
+ fields+='<div class="grid2">'+fld(i,'bal','还剩多少',d.bal)+fld(i,'orig','一共借了多少',d.orig)+'</div>';
+ if(d.type==='cycle')fields+='<div class="grid2">'+fld(i,'rate','年利率 %',d.rate,'0.1')+fld(i,'min','每月最低还',d.min)+'</div>'+fld(i,'dueDay','每月几号还（1-28）',d.dueDay||10);
+ if(d.type==='friend')fields+='<div class="grid2">'+fld(i,'min','每月计划还',d.min)+fld(i,'dueDay','每月几号还（1-28）',d.dueDay||10)+'</div><div class="fld"><label><input type="checkbox" data-i="'+i+'" data-f="pin" '+(d.pin?'checked':'')+' style="width:auto"> 人情优先（排在加速顺序最前）</label></div>';
+ if(d.type==='bullet')fields+='<div class="grid2">'+fld(i,'rate','年利率 %',d.rate,'0.1')+fld(i,'due','还有几个月到期',d.due)+'</div>'+fld(i,'reserve','每月预存多少（攒到期还本）',d.reserve);
+ if(d.type==='mortgage')fields+='<div class="grid2">'+fld(i,'rate','年利率 %',d.rate,'0.1')+fld(i,'min','月供',d.min)+'</div>'+fld(i,'dueDay','每月几号扣（1-28）',d.dueDay||1);
+ $('dEdit').innerHTML=fields;
+ refreshDetail(lastSim);
+}
+function refreshDetail(sim){
+ var d=state.debts.filter(function(x){return x.uid===detailUid;})[0]; if(!d)return;
+ var pctD=d.orig>0?clampPct((1-d.bal/d.orig)*100):0;
+ $('dType').textContent=TYPES[d.type].label+' · '+d.name;
+ $('dPct').textContent='已结清 '+pctD+'%';
+ $('dLeft').textContent=Math.round(d.bal).toLocaleString('zh-CN');
+ $('dSub').textContent='共 '+fmt(d.orig)+' · '+fmt(d.orig-d.bal)+' 已结清';
+ dots($('dDots'),pctD);
+ var isT=sim&&sim.target&&d.uid===sim.target.uid;
+ var intMo=Math.round(d.bal*(+d.rate||0)/100/12);
+ $('dFlag').innerHTML=(d.type!=='mortgage'&&d.bal>0.01)?'<div class="card" style="margin-top:0;padding:13px 16px">'+(isT?'🚩 <b>优先还这笔</b> — 当前主攻':'主攻不是这笔')+(intMo>0?(' · 它每月吃掉你 '+fmt(intMo)+' 利息'):' · 这笔不吃利息')+'</div>':'';
+ $('dTarget').style.display=(d.type==='cycle'||d.type==='friend')?'':'none';
+ $('dTarget').textContent=state.manualUid===d.uid?'✓ 当前主攻':'设为主攻';
+ var cm=null; if(sim){sim.ds.forEach(function(x){if(x.uid===d.uid&&sim.cleared[x.id]!==undefined)cm=sim.cleared[x.id];});}
+ var dd=daysToDue(d);
+ var clearTxt='—';
+ if(d.bal<=0.01)clearTxt='已结清 🎉';
+ else if(cm){var tt=new Date();tt.setMonth(tt.getMonth()+cm);clearTxt=tt.getFullYear()+'年'+(tt.getMonth()+1)+'月';}
+ else if(d.type==='mortgage')clearTxt='按月供走';
+ var dueTxt2='—';
+ if(d.type==='bullet')dueTxt2='第 '+d.due+' 个月';
+ else if(dd!==null)dueTxt2=dd===0?'今天':((new Date().getMonth()+1)+'月'+(d.dueDay||'')+'日 · '+dd+'天后');
+ $('dKpi').innerHTML=
+  '<div class="k"><div class="a">利息</div><div class="b">'+(d.rate?('年利率 '+d.rate+'%'):'无利息')+'</div></div>'+
+  '<div class="k"><div class="a">每月</div><div class="b">'+(d.type==='bullet'?fmt(d.reserve+intMo)+'（息+预存）':fmt(d.min))+'</div></div>'+
+  '<div class="k"><div class="a">下个到期</div><div class="b">'+dueTxt2+'</div></div>'+
+  '<div class="k"><div class="a">结清于</div><div class="b">'+clearTxt+'</div></div>';
+ var hist=state.payments.filter(function(p){return p.uid===d.uid;});
+ $('dHistory').innerHTML=hist.length?hist.slice().reverse().map(function(p,ix){return '<div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)"><span><span class="tag" style="margin-right:8px">'+(hist.length-ix)+'</span><b>'+fmt(p.amt)+'</b></span><span class="mut">'+p.date+'</span></div>';}).join(''):'<div class="mut">还没有记录。还完一笔，点「我还了」记上。</div>';
+}
+// events
+document.addEventListener('input',function(e){var t=e.target;
+ if(t.id==='incomeInput'){state.income=+t.value||0;save();renderAll();return;}
+ if(t.id==='expenseInput'){state.expense=+t.value||0;save();renderAll();return;}
+ if(t.id==='extra'){state.extra=+t.value||0;save();renderAll();return;}
+ if(t.dataset&&t.dataset.f!==undefined&&t.dataset.i!==undefined){var i=+t.dataset.i,f=t.dataset.f;
+  if(f==='pin')state.debts[i].pin=t.checked; else if(f==='name')state.debts[i].name=t.value; else state.debts[i][f]=+t.value||0;
+  var dd=state.debts[i];
+  if(f==='bal'||f==='orig'||f==='min'||f==='reserve')dd[f]=Math.max(0,dd[f]);
+  if(f==='rate')dd.rate=Math.max(0,Math.min(100,dd.rate));
+  if(f==='due')dd.due=Math.max(1,Math.round(dd.due));
+  if(f==='dueDay')dd.dueDay=Math.max(1,Math.min(28,Math.round(dd.dueDay)));
+  if(f==='bal'&&dd.orig<dd.bal)dd.orig=dd.bal;
+  save();renderAll();}
+});
+document.addEventListener('click',function(e){var t=e.target;
+ var goBtn=t.closest('[data-go]'); if(goBtn){go(goBtn.dataset.go);return;}
+ var open=t.closest('[data-open]'); if(open){openDetail(open.dataset.open);return;}
+ var add=t.closest('[data-add]'); if(add){var ty=add.dataset.add;var nd={uid:newUid(),type:ty};
+  if(ty==='cycle')Object.assign(nd,{name:'新信用卡/网贷',bal:10000,orig:10000,rate:12,min:500,dueDay:10});
+  if(ty==='bullet')Object.assign(nd,{name:'先息后本贷款',bal:50000,orig:50000,rate:4,due:12,reserve:4167});
+  if(ty==='friend')Object.assign(nd,{name:'亲友借款',bal:10000,orig:10000,rate:0,min:1000,pin:false,dueDay:10});
+  if(ty==='mortgage')Object.assign(nd,{name:'房贷',bal:300000,orig:300000,rate:3.5,min:1800,dueDay:1});
+  state.debts.push(nd);save();renderAll();openDetail(nd.uid);return;}
+});
+$('tabbar').addEventListener('click',function(e){var b=e.target.closest('button');if(b)go(b.dataset.view);});
+$('topAdd').addEventListener('click',function(){go('debts');});
+$('btnBack').addEventListener('click',function(){detailUid=null;go(lastTab);});
+$('cmpSnow').addEventListener('click',function(){state.method='snow';save();renderAll();});
+$('cmpAval').addEventListener('click',function(){state.method='avalanche';save();renderAll();});
+$('dTarget').addEventListener('click',function(){state.manualUid=state.manualUid===detailUid?null:detailUid;save();renderAll();});
+$('dDel').addEventListener('click',function(){state.debts=state.debts.filter(function(d){return d.uid!==detailUid;});if(state.manualUid===detailUid)state.manualUid=null;detailUid=null;save();renderAll();go('debts');});
+// pay modal
+var payUid=null;
+function openPay(uid){payUid=uid||null;
+ var pool=state.debts.filter(function(d){return d.bal>0.01;});
+ $('payEmpty').style.display=pool.length?'none':''; $('payOk').style.display=pool.length?'':'none';
+ $('payDebt').innerHTML=pool.map(function(d){return '<option value="'+d.uid+'"'+(d.uid===payUid?' selected':'')+'>'+esc(d.name)+'（剩 '+fmt(d.bal)+'）</option>';}).join('');
+ var sel=pool.filter(function(d){return d.uid===payUid;})[0]||pool[0];
+ if(sel){payUid=sel.uid;$('payAmt').value=Math.round(planFor(sel.uid,lastSim)||(+sel.min||0)||0);}
+ var dt=new Date();$('payDate').value=dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0');
+ $('payModal').classList.add('on');}
+$('payDebt').addEventListener('change',function(){payUid=this.value;var sel=state.debts.filter(function(d){return d.uid===payUid;})[0];if(sel)$('payAmt').value=Math.round(planFor(sel.uid,lastSim)||(+sel.min||0)||0);});
+$('btnPaid').addEventListener('click',function(){openPay(null);});
+$('dPaid').addEventListener('click',function(){openPay(detailUid);});
+$('payCancel').addEventListener('click',function(){$('payModal').classList.remove('on');});
+$('btnDemo').addEventListener('click',function(){if(state.debts.length&&!confirm('载入示例会覆盖你现在的数据，继续吗？'))return;state=sampleState();save();renderAll();go('home');});
+$('btnWipe').addEventListener('click',function(){if(!confirm('确定要清空全部数据吗？债务、还款记录都会删掉，不能恢复。'))return;state=emptyState();detailUid=null;save();renderAll();go('home');});
+$('payOk').addEventListener('click',function(){var amt=+($('payAmt').value)||0;if(amt<=0||!payUid)return;
+ var d=state.debts.filter(function(x){return x.uid===payUid;})[0];if(!d)return;
+ amt=Math.min(amt,d.bal); d.bal-=amt;
+ var dv=$('payDate').value||''; if(!dv){var td=new Date();dv=td.getFullYear()+'-'+String(td.getMonth()+1).padStart(2,'0')+'-'+String(td.getDate()).padStart(2,'0');} var p={uid:payUid,amt:amt,date:dv,mk:''};
+ if(dv){var pp=dv.split('-');p.mk=pp[0]+'-'+(+pp[1]);}
+ state.payments.push(p); save(); $('payModal').classList.remove('on'); renderAll();});
+// init
+load();
+$('extra').value=state.extra;
+var tnow=new Date();var wk=['日','一','二','三','四','五','六'][tnow.getDay()];
+$('todayLine').textContent=(tnow.getMonth()+1)+'月'+tnow.getDate()+'日 星期'+wk;
+renderAll();
+</script>
+
+<style>
+#gate{position:fixed;inset:0;background:#f3f3f5;z-index:200;display:flex;align-items:center;justify-content:center;padding:24px}
+#gate .box{background:#fff;border-radius:26px;padding:30px 24px;max-width:360px;width:100%;text-align:center;box-shadow:0 16px 40px rgba(16,24,40,.10)}
+#gate input{width:100%;padding:14px;border:1.5px solid #ececf0;border-radius:14px;font-size:17px;text-align:center;margin-top:14px}
+#gate button{width:100%;margin-top:12px;background:linear-gradient(120deg,#ff7a1a,#ff9a3d);border:none;border-radius:14px;padding:14px;font-size:16.5px;font-weight:800;color:#231303;cursor:pointer}
+#gateErr{color:#e5484d;font-size:13.5px;min-height:20px;margin-top:8px}
+</style>
+<div id="gate"><div class="box">
+<div style="font-size:40px">🦊</div>
+<div style="font-size:21px;font-weight:900;margin-top:8px">上岸操作系统</div>
+<div style="color:#8a8f98;font-size:14px;margin-top:6px;line-height:1.7">输入卖家给你的密码就能开始用<br>密码只用输一次，这台手机会记住</div>
+<input type="text" id="gateInput" placeholder="输入密码" autocomplete="off">
+<div id="gateErr"></div>
+<button id="gateBtn">开始使用</button>
+<div style="color:#b6bac2;font-size:12px;margin-top:12px">数据只存在这台手机里，不上传</div>
+</div></div>
+<script>
+(function(){
+ var KEY='shangan-unlocked-v1', PWD='上岸666';
+ function unlocked(){try{return localStorage.getItem(KEY)==='1';}catch(e){return window.__unlocked;}}
+ function unlock(){try{localStorage.setItem(KEY,'1');}catch(e){} window.__unlocked=true; document.getElementById('gate').style.display='none';}
+ if(unlocked()){document.getElementById('gate').style.display='none';return;}
+ document.getElementById('gateBtn').addEventListener('click',function(){
+   var v=document.getElementById('gateInput').value.trim();
+   if(v===PWD)unlock(); else document.getElementById('gateErr').textContent='密码不对，看看卖家发你的发货消息里写的那个。';
+ });
+ document.getElementById('gateInput').addEventListener('keydown',function(e){if(e.key==='Enter')document.getElementById('gateBtn').click();});
+})();
+</script>
+</body>
+</html>
+
